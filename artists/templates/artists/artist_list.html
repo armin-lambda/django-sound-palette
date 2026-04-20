@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block extra_header %}
+<link rel="stylesheet" href="{% static 'artists/css/artist_list.css' %}">
+{% endblock %}
+
+{% block title %}Artists{% endblock %}
+
+{% block content %}
+
+<form action="" method="get" class="search-form">
+    <input
+        type="text" 
+        name="search" 
+        value="{{ request.GET.search }}"
+        placeholder="Search artist..." 
+        autocomplete="off" 
+        class="search-input" 
+        id="searchInput"
+    >
+    {% if request.GET.search %}
+        <a href="{% url 'artists:artist-list' %}" class="search-clear-btn" id="searchClearBtn">✕</a>
+    {% endif %}
+    <input type="submit" value="Search" class="search-btn" id="searchBtn">
+</form>
+
+<!-- <div class="sidebar">
+    <div class="widget">
+        <div class="widget-header">
+            Featured Artists
+        </div>
+        <div class="widget-body">
+            <a href="" class="widget-link">Artist Name</a>
+        </div>
+    </div>
+</div> -->
+
+<div class="content-primary">
+    {% with artist_list=page_obj %}
+        <div class="artists-container">
+            {% for artist in artist_list %}
+                <div class="artist-card">
+                    <a href="{{ artist.get_absolute_url }}" class="artist-link">
+                        {% if artist.has_image == False %}
+                            <img src="{% static 'public/images/default_artist_and_music_image.jpg' %}" alt="{{ artist.slug }}-image" class="artist-img">
+                        {% else %}
+                            <img src="{{ artist.image.url }}" alt="{{ artist.slug }}-image" class="artist-img">
+                        {% endif %}
+                    </a>
+                    <h3 class="artist-name">{{ artist.name }}</h3>
+                </div>
+            {% endfor %}
+        </div>
+    {% endwith %}
+
+    {% include 'includes/pagination.html' %}
+</div>
+
+{% endblock %}

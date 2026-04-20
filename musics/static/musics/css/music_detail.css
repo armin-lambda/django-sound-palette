@@ -1,0 +1,86 @@
+.music-view {
+  width: 100%;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.music-view .music-header {
+  display: flex;
+  gap: 1rem;
+}
+
+.music-view .music-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.music-view .music-img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;
+  border: 1px solid var(--gray-4);
+  border-radius: 4px;
+  box-shadow: 0 2px 5px var(--gray-4);
+}
+
+.music-view .music-name {
+  font-family: 'apple_chancery';
+  font-weight: 500;
+  font-size: 2rem;
+}
+
+.music-view .artist-name {
+  width: fit-content;
+  font-size: 1.2rem;
+  color: var(--gray-5);
+}
+
+.music-view .artist-name:hover {
+  color: var(--gray-4);
+}
+
+.music-view .audio-player {
+  width: 100%;
+  height: 30px;
+}
+
+.title {
+  width: fit-content;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--gray-6);
+  font-size: 1.3rem;
+  font-variant: small-caps;
+  color: var(--gray-6);
+}
+
+
+@media (max-width: 768px) {
+  .music-view .music-name {
+    font-size: 1.5rem;
+  }
+
+  .music-view .artist-name {
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .music-view .music-header {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .music-view .music-info {
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .music-view .music-img {
+    width: 100%;
+    height: 300px;
+  }
+}

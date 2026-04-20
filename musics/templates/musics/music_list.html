@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block extra_header %}
+<link rel="stylesheet" href="{% static 'musics/css/music_list.css' %}">
+{% endblock %}
+
+{% block title %}Musics{% endblock %}
+
+{% block content %}
+
+<form action="" method="get" class="search-form">
+    <input
+        type="text" 
+        name="search" 
+        value="{{ request.GET.search }}"
+        placeholder="Search music..." 
+        autocomplete="off" 
+        class="search-input" 
+        id="searchInput"
+    >
+    {% if request.GET.search %}
+        <a href="{% url 'musics:music-list' %}" class="search-clear-btn" id="searchClearBtn">✕</a>
+    {% endif %}
+    <input type="submit" value="Search" class="search-btn" id="searchBtn">
+</form>
+
+<div class="sidebar">
+    <!-- <div class="widget">
+        <div class="widget-header">
+            Trending Music
+        </div>
+        <div class="widget-body">
+            <a href="" class="widget-link">Music Name</a>
+        </div>
+    </div> -->
+
+    <!-- <div class="widget">
+        <div class="widget-header">
+            Featured Artists
+        </div>
+        <div class="widget-body">
+            <a href="" class="widget-link">Artist Name</a>
+        </div>
+    </div> -->
+
+    <div class="widget">
+        <div class="widget-header">
+            New Musics
+        </div>
+        <div class="widget-body">
+            {% for music in new_musics %}
+                <a href="{{ music.get_absolute_url }}" class="widget-link">{{ music.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="widget">
+        <div class="widget-header">
+            Genres
+        </div>
+        <div class="widget-body">
+            {% for genre in genres %}
+                <a href="?genre={{ genre.slug }}" class="widget-link">{{ genre.name }}</a>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="content-primary">
+    {% with music_list=page_obj %}
+        <div class="musics-container">
+            {% for music in music_list %}
+                <div class="music-card">
+                    <a href="{{ music.get_absolute_url }}" class="music-link">
+                        {% if music.has_image == False %}
+                            <img src="{% static 'public/images/default_artist_and_music_image.jpg' %}" alt="{{ music.slug }}-image" class="music-img">
+                        {% else %}
+                            <img src="{{ music.image.url }}" alt="{{ music.slug }}-image" class="music-img">
+                        {% endif %}
+                    </a>
+
+                    <div class="music-info">
+                        <h3 class="music-name">{{ music.name }}</h3>
+                        {% if not music.artist %}
+                            <a class="artist-name">Unknown</a>
+                        {% else %}
+                            <a href="{{ music.artist.get_absolute_url }}" class="artist-name">{{ music.artist.name }}</a>
+                        {% endif %}
+                        <audio class="audio-player" controls controlsList="nodownload noplaybackrate">
+                            <source src="{{ music.audio.url }}" type="audio/mpeg">
+                        </audio>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endwith %}
+
+    {% include 'includes/pagination.html' %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,233 @@
+:root {
+  /* Gray Scale (Light to Dark) */
+  --gray-1: #f3f4f6;  /* Very Light (For very subtle backgrounds) */
+  --gray-2: #e5e7eb;  /* Light (For card backgrounds or hover states) */
+  --gray-3: #d1d5db;  /* Light-Medium (For dividers and borders) */
+  --gray-4: #9ca3af;  /* Medium (For disabled or secondary text) */
+  --gray-5: #6b7280;  /* Medium-Dark (For regular text) */
+  --gray-6: #4b5563;  /* Dark (For headings) */
+  --gray-7: #374151;  /* Very Dark (For primary text) */
+  --gray-8: #1f2937;  /* Darkest (For main background) */
+  --gray-9: #111827;  /* Absolute Black (For headers or footers) */
+
+  /* Accent Colors */
+  --primary: #1db954; /* Green (For primary buttons and links) */
+  --primary-hover: #1ed760; /* Lighter Green for hover states */
+  
+  --danger: #e11d48; /* Red (For delete buttons or errors) */
+  --warning: #f59e0b; /* Orange (For warnings) */
+  
+  --white: #ffffff;
+  --black: #000000;
+}
+
+
+@font-face {
+    font-family: 'apple_chancery';
+    src: url('../fonts/apple_chancery.ttf');
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: sans-serif;
+    background-color: var(--gray-1);
+}
+
+a {
+    text-decoration: none;
+    transition: 0.2s;
+    color: blue;
+}
+
+a:hover {
+    color: darkblue;
+}
+
+input {
+    outline: none;
+}
+
+
+.page-layout {
+    max-width: 900px;
+    margin: 1rem auto;
+    padding: 0 1rem;
+}
+
+.content-primary {
+    margin: 2rem 0;
+}
+
+
+.site-header {
+    width: 100%;
+    margin: auto;
+    padding-bottom: 0.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--gray-4);
+    text-shadow: 0 1px 3px var(--gray-4);
+}
+
+.site-name {
+    font-family: 'apple_chancery';
+    font-size: 1.7rem;
+    color: var(--gray-7);
+}
+
+.site-name:hover {
+    color: var(--gray-4);
+}
+
+.navbar {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.nav-link {
+    color: var(--gray-5);
+}
+
+.nav-link:hover {
+    color: var(--gray-4);
+}
+
+
+.search-form {
+    margin: 2rem 0;
+    display: flex;
+    border: 1px solid var(--gray-4);
+    border-radius: 4px;
+    background-color: var(--gray-2);
+}
+
+.search-form input,
+.search-form a {
+    font-size: 1rem;
+    transition: 0.2s;
+    color: var(--gray-6);
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.5rem;
+    border: none;
+    border-radius: 4px 0 0 4px;
+    background-color: var(--gray-2);
+}
+
+.search-btn,
+.search-clear-btn {
+    width: fit-content;
+    margin: 0.2rem;
+    padding: 0.3rem;
+    border: 1px solid var(--gray-4);
+    border-radius: 4px;
+    cursor: pointer;
+    background-color: var(--gray-2);
+}
+
+.search-btn:hover,
+.search-clear-btn:hover {
+    background-color: var(--gray-3);
+}
+
+
+.sidebar {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.widget {
+    border: 1px solid var(--gray-4);
+    border-radius: 4px;
+    transition: 0.2s;
+    background-color: var(--gray-2);
+}
+
+.widget-header {
+    padding: 0.5rem;
+    border-radius: 4px;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: 0.2s;
+    color: var(--gray-6);
+    background-color: var(--gray-3);
+}
+
+.widget-header:hover {
+    color: var(--gray-8);
+    background-color: var(--gray-4);
+}
+
+.widget-body {
+    padding: 0.5rem;
+    display: none;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.widget-link {
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--gray-4);
+    border-radius: 4px;
+    color: var(--gray-8);
+    background-color: var(--gray-3);
+}
+
+.widget-link:hover {
+    border-color: var(--gray-5);
+    color: var(--gray-9);
+    background-color: var(--gray-4);
+}
+
+
+.pagination {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.pagination .page-link {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--gray-4);
+    border-radius: 4px;
+    color: var(--gray-6);
+    background-color: var(--gray-2);
+}
+
+.pagination .page-link:hover,
+.pagination .page-active {
+    background-color: var(--gray-3);
+}
+
+
+.footer {
+    width: 100%;
+    margin: auto;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--gray-4);
+    text-align: center;
+    font-family: 'apple_chancery';
+    text-shadow: 0 1px 3px var(--gray-4);
+    color: var(--gray-6);
+}
+
+
+@media (max-width: 400px) {
+    .site-header {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+}

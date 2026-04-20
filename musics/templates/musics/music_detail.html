@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block extra_header %}
+<link rel="stylesheet" href="{% static 'musics/css/music_detail.css' %}">
+<link rel="stylesheet" href="{% static 'musics/css/music_list.css' %}">
+{% endblock %}
+
+{% block title %}{{ music.name }}{% endblock %}
+
+{% block content %}
+
+<div class="content-primary">
+    <div class="music-view">
+        <div class="music-header">
+            {% if music.has_image == False %}
+                <img src="{% static 'public/images/default_artist_and_music_image.jpg' %}" alt="{{ music.slug }}-image" class="music-img">
+            {% else %}
+                <img src="{{ music.image.url }}" alt="{{ music.slug }}-image" class="music-img">
+            {% endif %}
+            <div class="music-info">
+                <h3 class="music-name">{{ music.name }}</h3>
+                {% if not music.artist %}
+                    <a class="artist-name">Unknown</a>
+                {% else %}
+                    <a href="{{ music.artist.get_absolute_url }}" class="artist-name">{{ music.artist.name }}</a>
+                {% endif %}
+            </div>
+        </div>
+        <audio class="audio-player" controls controlsList="nodownload noplaybackrate">
+            <source src="{{ music.audio.url }}" type="audio/mpeg">
+        </audio>
+    </div>
+
+    {% if music.related_musics.all %}
+        <div class="title">
+            You may also like
+        </div>
+
+        <div class="musics-container">
+            {% for music in music.related_musics.all %}
+                <div class="music-card">
+                    <a href="{{ music.get_absolute_url }}" class="music-link">
+                        {% if music.has_image == False %}
+                            <img src="{% static 'public/images/default_artist_and_music_image.jpg' %}" alt="{{ music.slug }}-image" class="music-img">
+                        {% else %}
+                            <img src="{{ music.image.url }}" alt="{{ music.slug }}-image" class="music-img">
+                        {% endif %}
+                    </a>
+
+                    <div class="music-info">
+                        <h3 class="music-name">{{ music.name }}</h3>
+                        {% if not music.artist %}
+                            <a class="artist-name">Unknown</a>
+                        {% else %}
+                            <a href="{{ music.artist.get_absolute_url }}" class="artist-name">{{ music.artist.name }}</a>
+                        {% endif %}
+                        <audio class="audio-player" controls controlsList="nodownload noplaybackrate">
+                            <source src="{{ music.audio.url }}" type="audio/mpeg">
+                        </audio>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+</div>
+
+{% endblock %}
