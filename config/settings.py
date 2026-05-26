@@ -49,7 +49,6 @@ INSTALLED_APPS = [
     'musics',
 
     # Third-Party apps
-    'phonenumber_field',
 ]
 
 MIDDLEWARE = [
